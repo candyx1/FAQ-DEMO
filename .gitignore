@@ -1,0 +1,12 @@
+/models/
+/.venv/
+/runtime/
+/results/
+/output/
+/《深度学习实践》大作业.pdf
+/实验报告.md
+/Demo.txt
+/Demo演示讲稿.md
+/Demo演示提问.txt
+__pycache__/
+*.py[cod]

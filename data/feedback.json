@@ -1,0 +1,30 @@
+{
+  "stream": [
+    {"query":"运费要不要退回来给我","chosen":"return_fee","other":"original_fee"},
+    {"query":"发票在什么地方弄一下","chosen":"invoice_apply","other":"invoice_receive"},
+    {"query":"退货涉及的邮费怎么给我","chosen":"return_fee","other":"original_fee"},
+    {"query":"这一笔退款该去哪里弄","chosen":"refund_progress","other":"only_refund"},
+    {"query":"订单上的电子票是在什么位置操作","chosen":"invoice_apply","other":"invoice_receive"},
+    {"query":"这个快递一般要等多久呢","chosen":"ship_time","other":"delivery_time"},
+    {"query":"邮费退款这件事的规则是什么","chosen":"return_fee","other":"original_fee"},
+    {"query":"退款这一项要在哪里看","chosen":"refund_progress","other":"only_refund"},
+    {"query":"结算优惠券的事应该怎么办","chosen":"coupon_invalid","other":"coupon_use"},
+    {"query":"我该到订单哪个地方处理电子发票","chosen":"invoice_apply","other":"invoice_receive"},
+    {"query":"退货的话邮费这一部分怎么退","chosen":"return_fee","other":"original_fee"},
+    {"query":"我这单多久能等到快递","chosen":"ship_time","other":"delivery_time"}
+  ],
+  "probe": [
+    {"query":"退了的话，邮费是不是也要退我","chosen":"return_fee","other":"original_fee"},
+    {"query":"票的事要去订单哪个位置办","chosen":"invoice_apply","other":"invoice_receive"},
+    {"query":"想在页面上找退款，哪里有呀","chosen":"refund_progress","other":"only_refund"},
+    {"query":"买完多久能有快递呀","chosen":"ship_time","other":"delivery_time"},
+    {"query":"结账那儿的优惠券怎么处理呀","chosen":"coupon_invalid","other":"coupon_use"},
+    {"query":"邮费这块要给我报销或者退掉吗","chosen":"return_fee","other":"original_fee"},
+    {"query":"发票到底在哪里可以弄到","chosen":"invoice_apply","other":"invoice_receive"},
+    {"query":"邮费会一起退回给我吗","chosen":"original_fee","other":"return_fee"},
+    {"query":"我要处理退款，得点哪个位置","chosen":"only_refund","other":"refund_progress"},
+    {"query":"这个快递多久才有消息","chosen":"delivery_time","other":"ship_time"},
+    {"query":"要结算了，那个优惠券怎么弄进去","chosen":"coupon_use","other":"coupon_invalid"},
+    {"query":"退票开票这些在订单哪里可以看","chosen":"invoice_receive","other":"invoice_apply"}
+  ]
+}
