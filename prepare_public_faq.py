@@ -36,40 +36,35 @@ def main():
 
     raw = json.loads(raw_path.read_bytes())
     rows = {item["row_idx"]: item["row"] for item in raw["rows"]}
-    if set(rows) != set(range(79)) or raw["num_rows_total"] != 79:
-        raise ValueError("Expected all 79 rows in the published split.")
-    converter = OpenCC("tw2sp")
-    all_rows = {
-        index: {"id": f"pub-{index:03d}", "question": converter.convert(row["q_hant"].strip()),
-                "answer": converter.convert(row["a_hant"].strip())}
-        for index, row in sorted(rows.items())
-    }
-    write_json(args.output / "all79_simplified.json", list(all_rows.values()))
-
     selection = json.loads(args.selection.read_text(encoding="utf-8"))["catalog"]
-    if len(selection) != 30 or len({entry["row"] for entry in selection}) != len(selection):
+    indices = [entry["row"] for entry in selection]
+    if len(indices) != 30 or len(set(indices)) != 30:
         raise ValueError("Expected 30 distinct source rows for the comparison catalog.")
+    missing = set(indices) - rows.keys()
+    if missing:
+        raise ValueError(f"Selected rows missing from the source: {sorted(missing)}")
+    converter = OpenCC("tw2sp")
     catalog = []
     for entry in selection:
-        row = all_rows[entry["row"]]
-        catalog.append({**row, "category": entry["category"],
-                        **{field: entry[field] for field in ("question", "answer") if field in entry}})
+        index = entry["row"]
+        row = rows[index]
+        catalog.append({
+            "id": f"pub-{index:03d}",
+            "question": entry["question"] if "question" in entry else converter.convert(row["q_hant"].strip()),
+            "answer": entry["answer"] if "answer" in entry else converter.convert(row["a_hant"].strip()),
+            "category": entry["category"],
+        })
     catalog_path = args.output / "faq.json"
     write_json(catalog_path, catalog)
-    selected_by_id = {row["id"]: row for row in catalog}
-    expanded_path = args.output / "faq79.json"
-    write_json(expanded_path, [selected_by_id.get(row["id"], {**row, "category": "未分类"})
-                               for row in all_rows.values()])
     write_json(args.output / "provenance.json", {
-        "source": SOURCE, "source_rows": len(rows), "converter": "OpenCC tw2sp",
+        "source": SOURCE, "converter": "OpenCC tw2sp",
         "source_sha256": sha256(raw_path.read_bytes()).hexdigest(),
         "faq_sha256": sha256(catalog_path.read_bytes()).hexdigest(),
-        "faq79_sha256": sha256(expanded_path.read_bytes()).hexdigest(),
-        "selected_indices": [entry["row"] for entry in selection],
+        "selected_indices": indices,
         "question_repairs": sum("question" in entry for entry in selection),
         "answer_repairs": sum("answer" in entry for entry in selection),
     })
-    print(f"Converted {len(rows)} rows. Selected {len(catalog)} FAQ entries in {catalog_path}.")
+    print(f"Prepared {len(catalog)} FAQ entries in {catalog_path}.")
 
 
 if __name__ == "__main__":

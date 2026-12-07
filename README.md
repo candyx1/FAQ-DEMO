@@ -50,13 +50,12 @@ python evaluate.py --device auto
 python plot_results.py
 ```
 
-公开 FAQ 补充实验先生成 30 条和 79 条两份知识库，再用同一套测试问法比较结果。
+公开 FAQ 补充实验使用 30 条简体中文标准问答。三种检索方法分别在 27 道验证题上选取阈值，再用同一组 30 道测试题比较结果。
 
 ```text
 python -m pip install opencc-python-reimplemented==0.1.7
 python prepare_public_faq.py
 python compare_rerankers.py --faq runtime/public-faq/faq.json --queries data/public_faq_eval.json --output results/public_faq
-python compare_rerankers.py --faq runtime/public-faq/faq79.json --queries data/public_faq_eval.json --output results/public_faq/full_catalog
 ```
 
 数据与模型来源见 [公开电商 FAQ](https://huggingface.co/datasets/dltdojo/ecommerce-faq-chatbot-dataset) 和 [BAAI BGE](https://huggingface.co/BAAI)。
